@@ -1,0 +1,18 @@
+{
+  "name": "GREENPACK HRMS",
+  "short_name": "Greenpack HRMS",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#123b28",
+  "description": "GREENPACK Industries Human Resource Management System",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
