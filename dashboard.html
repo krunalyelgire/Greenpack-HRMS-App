@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Greenpack HRMS Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css?v=8">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="top-header">
+
+    <div class="header-left">
+
+        
+<button type="button"
+        class="sidebar-menu-btn"
+        onclick="toggleMenu(event)"
+        aria-label="Open navigation menu">
+    ☰
+</button>
+
+
+        
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     COMMON SIDEBAR
+========================= -->
+
+
+
+<!-- SIDEBAR OVERLAY -->
+<div id="menuOverlay" onclick="closeMenu()"></div>
+
+<!-- COMMON HRMS SIDEBAR -->
+<nav id="sideMenu" class="side-menu">
+
+    <div class="side-menu-title">
+        <div class="brand-name">GREENPACK HRMS</div>
+        <span>HUMAN RESOURCE MANAGEMENT</span>
+    </div>
+
+    <a href="dashboard-home.html">🏠 Dashboard Home</a>
+    <a href="dashboard.html" class="active-menu">🕐 Attendance</a>
+    <a href="leave.html">📝 Apply Leave</a>
+    <a href="leave.html#leaveHistory">📋 Leave History</a>
+
+    <a href="hr-leave.html" id="leaveApprovalBtn"
+       style="display:none;">✅ Leave Approval</a>
+
+    <a href="payslip.html">💰 Pay Slip</a>
+    <a href="#" onclick="return false;">👤 My Profile</a>
+
+    <a href="#" class="sidebar-logout"
+       onclick="logout(); return false;">🚪 Logout</a>
+
+</nav>
+<div id="menuOverlay" onclick="closeMenu()"></div>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================== -->
+
+
+
+    
+
+
+    
+<!-- =================================================
+     EMPLOYEE INFORMATION
+================================================== -->
+
+<section class="employee-information">
+
+    <div class="section-title">
+        <div class="section-title-icon">
+            👤
+        </div>
+
+        <h2>Employee Information</h2>
+    </div>
+
+    <div class="employee-details">
+
+        <!-- Employee Name -->
+        <div class="employee-detail">
+            <div class="detail-icon green">
+                👤
+            </div>
+
+            <div>
+                <label>Employee Name</label>
+                <strong id="empName">-</strong>
+            </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <!-- Employee ID -->
+        <div class="employee-detail">
+            <div class="detail-icon green">
+                🪪
+            </div>
+
+            <div>
+                <label>Employee ID</label>
+                <strong id="empId"></strong>
+            </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <!-- Department -->
+        <div class="employee-detail">
+            <div class="detail-icon blue">
+                🏢
+            </div>
+
+            <div>
+                <label>Department</label>
+                <strong id="department">-</strong>
+            </div>
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <!-- Designation -->
+        <div class="employee-detail">
+            <div class="detail-icon purple">
+                💼
+            </div>
+
+            <div>
+                <label>Designation</label>
+                <strong id="designation">-</strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- =================================================
+         ATTENDANCE
+    ================================================== -->
+
+    <section class="attendance-card">
+
+        <div class="attendance-header">
+
+            <div class="attendance-title">
+
+                <div class="attendance-title-icon">
+                    📅
+                </div>
+
+                <h2>
+                    Attendance Details
+                </h2>
+
+            </div>
+
+
+            <div class="month-filter">
+
+                <label>
+                    Select Month
+                </label>
+
+                <select id="monthSelect"
+                        onchange="filterMonth()">
+
+                    <option value="all">
+                        All Months
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="attendance-container">
+
+            <table class="attendance-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Schedule</th>
+                        <th>In Time</th>
+                        <th>Out Time</th>
+                        <th>Work Time</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="attendanceTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         BOTTOM INFORMATION
+    ================================================== -->
+
+    
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <span>
+        © 2026 Greenpack HRMS. All rights reserved.
+    </span>
+
+    <div>
+
+        <a href="#">
+            Privacy Policy
+        </a>
+
+        <span>|</span>
+
+        <a href="#">
+            Terms & Conditions
+        </a>
+
+        <span>|</span>
+
+        <a href="#">
+            Support
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script src="dashboard.js?v=3"></script>
+<script src="auth.js"></script>
+</body>
+
+</html>
