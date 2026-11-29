@@ -1,0 +1,376 @@
+/* ===========================
+   GREENPACK HRMS LOGIN PAGE
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#0b7d3b,#13a054,#0f6d35);
+
+    overflow:hidden;
+
+}
+
+/* Background */
+
+.background{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+/* Login Card */
+
+.login-card{
+
+    width:430px;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+/* Logo */
+
+.logo{
+
+    width:210px;
+
+    height:auto;
+
+    margin-bottom:20px;
+
+}
+
+/* Company Name */
+
+.login-card h1{
+
+    font-size:26px;
+
+    color:#0b7d3b;
+
+    margin-bottom:8px;
+
+    font-weight:700;
+
+}
+
+/* Subtitle */
+
+.subtitle{
+
+    color:#666;
+
+    margin-bottom:30px;
+
+    font-size:15px;
+
+}
+
+/* Inputs */
+
+.input-group{
+
+    margin-bottom:18px;
+
+}
+
+.input-group input{
+
+    width:100%;
+
+    padding:14px 16px;
+
+    border:1px solid #d5d5d5;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.input-group input:focus{
+
+    border-color:#0b7d3b;
+
+    box-shadow:0 0 8px rgba(11,125,59,.25);
+
+}
+
+/* Show Password */
+
+.show-password{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:25px;
+
+    font-size:14px;
+
+    color:#444;
+
+}
+
+/* Login Button */
+
+.login-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0b7d3b;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.login-btn:hover{
+
+    background:#095d2d;
+
+    transform:translateY(-2px);
+
+}
+
+/* Error Message */
+
+#message{
+
+    margin-top:18px;
+
+    color:red;
+
+    font-size:14px;
+
+}
+
+/* Footer */
+
+.footer{
+
+    margin-top:30px;
+
+    color:#777;
+
+    font-size:13px;
+
+}
+
+/* Mobile */
+
+@media(max-width:500px){
+
+.login-card{
+
+    width:100%;
+
+    padding:30px 20px;
+
+}
+
+.logo{
+
+    width:170px;
+
+}
+
+.login-card h1{
+
+    font-size:22px;
+
+}
+
+}
+
+#empName {
+    color: white !important;
+    font-weight: 600;
+}
+
+.summary-card {
+    padding: 6px !important;
+    height: 55px !important;
+}
+
+.summary-card h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.summary-card p {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.welcome-box {
+    background: #1B5E20;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 2px solid black;
+    margin-bottom: 20px;
+}
+
+#welcomeText {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#empName {
+    color: white !important;
+    font-weight: 700;
+}
+
+.employee-details {
+    background: white;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.employee-details p {
+    margin: 8px 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.employee-details span {
+    font-weight: 700;
+    color: #1B5E20;
+}
+
+#attendanceTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    border: 2px solid black;
+}
+
+#attendanceTable th {
+    background: #1B5E20;
+    color: white;
+    padding: 10px;
+    border: 1px solid black;
+    font-size: 14px;
+}
+
+#attendanceTable td {
+    padding: 8px;
+    border: 1px solid black;
+    text-align: center;
+    font-size: 13px;
+}
+
+#attendanceTable tr:hover {
+    background: #f1f8f1;
+}
+
+.box {
+    background: #fff;
+    padding: 8px !important;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+}
+
+.box h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.box p {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.summary {
+    gap: 10px !important;
+}
+
+/* Freeze Attendance Table Header */
+.attendance-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #1B5E20;
+    color: white;
+}
+
+/* Attendance Table Scroll + Frozen Header */
+
+.attendance-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #1B5E20;
+    color: white;
+}
