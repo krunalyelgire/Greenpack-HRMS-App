@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HRMS Dashboard Home</title>
+
+<style>
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9998;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7f5;
+    color: #26332b;
+    min-height: 100vh;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.dashboard-header {
+    background: linear-gradient(135deg, #0f4d2d, #1b6b3a);
+    color: #fff;
+    padding: 10px 34px;
+    position: relative;
+    overflow: visible;
+}
+    /* CENTERED GREENPACK BRAND */
+.header-brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-align: center;
+    z-index: 3;
+    pointer-events: none;
+}
+
+@media (max-width: 560px) {
+    .header-brand {
+        font-size: 18px;
+        letter-spacing: 1px;
+    }
+}
+.dashboard-header::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    right: -60px;
+    top: -100px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.header-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.header-subtitle {
+    margin-top: 5px;
+    font-size: 14px;
+    opacity: .85;
+}
+
+.current-month {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: 16px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.dashboard-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 28px 32px 40px;
+}
+
+/* =========================
+   COMMON CARD
+========================= */
+
+.dashboard-card {
+    background: #fff;
+    border: 1px solid #e0e7e2;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px rgba(20, 55, 35, .07);
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(20, 55, 35, .11);
+}
+
+.card-header {
+    padding: 20px 22px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.card-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    background: #e9f5ed;
+}
+
+.card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #183c27;
+}
+
+.card-month {
+    font-size: 14px;
+    color: #718077;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+.view-all {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1b6b3a;
+    text-decoration: none;
+}
+
+/* =========================
+   HR NOTICES
+========================= */
+
+.notice-card {
+    margin-bottom: 24px;
+}
+
+.notice-list {
+    padding: 18px 22px 22px;
+}
+
+.notice-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 17px;
+    border-radius: 13px;
+    background: #f8fbf9;
+    border: 1px solid #e8eee9;
+    margin-bottom: 10px;
+}
+
+.notice-item:last-child {
+    margin-bottom: 0;
+}
+
+.notice-pin {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 11px;
+    background: #e7f3ea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.notice-content {
+    flex: 1;
+}
+
+.notice-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #23442f;
+}
+
+.notice-text {
+    font-size: 14px;
+    color: #69766e;
+    margin-top: 4px;
+}
+
+.notice-date {
+    font-size: 14px;
+    color: #89958e;
+    white-space: nowrap;
+}
+
+/* =========================
+   TWO COLUMN GRID
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* =========================
+   EMPLOYEE ROWS
+========================= */
+
+.employee-list {
+    padding: 12px 20px 20px;
+}
+
+.employee-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 7px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.employee-row:last-child {
+    border-bottom: none;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d9efe0, #bfe0ca);
+    color: #15572e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #263a2e;
+}
+
+.employee-detail {
+    font-size: 14px;
+    color: #7a867f;
+    margin-top: 3px;
+}
+
+.date-badge {
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: #f0f7f2;
+    color: #287043;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================
+   ANNIVERSARY
+========================= */
+
+.anniversary-years {
+    min-width: 70px;
+    text-align: center;
+    padding: 7px 8px;
+    border-radius: 10px;
+    background: #fff6df;
+    color: #a46a08;
+}
+
+.anniversary-number {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.anniversary-label {
+    display: block;
+    font-size: 9px;
+    margin-top: 1px;
+}
+
+/* =========================
+   HOLIDAYS
+========================= */
+
+.holiday-list {
+    padding: 13px 20px 20px;
+}
+
+.holiday-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 7px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.holiday-item:last-child {
+    border-bottom: none;
+}
+
+.holiday-date {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 13px;
+    background: #eef7f1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #1c6739;
+}
+
+.holiday-day {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 17px;
+}
+
+.holiday-month {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.holiday-info {
+    flex: 1;
+}
+
+.holiday-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c4034;
+}
+
+.holiday-type {
+    font-size: 14px;
+    color: #7b877f;
+    margin-top: 3px;
+}
+
+.paid-badge {
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: #e8f5eb;
+    color: #24703d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    padding: 30px 20px;
+    text-align: center;
+    color: #8a968f;
+}
+
+.empty-icon {
+    font-size: 30px;
+    opacity: .7;
+    margin-bottom: 8px;
+}
+
+.empty-text {
+    font-size: 12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container {
+        padding: 20px 15px 30px;
+    }
+
+    .dashboard-header {
+        padding: 22px 20px;
+    }
+
+    .header-title {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .card-header {
+        padding: 17px;
+    }
+
+    .notice-list,
+    .employee-list,
+    .holiday-list {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .notice-date {
+        display: none;
+    }
+
+    .date-badge {
+        font-size: 10px;
+    }
+}
+    
+/* =========================
+   COMMON GREENPACK HRMS SIDEBAR
+========================= */
+
+.menu-container {
+    position: relative;
+    z-index: 10001;
+}
+
+.menu-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.13);
+    color: #ffffff;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.menu-button:hover {
+    background: rgba(255,255,255,0.24);
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    max-width: 85vw;
+    height: 100vh;
+    padding: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    background: #123b28;
+    border: none;
+    box-shadow: 8px 0 30px rgba(0,0,0,0.22);
+    z-index: 10000;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+/* Open sidebar */
+.side-menu.active {
+    transform: translateX(0);
+}
+
+
+/* Prevent duplicate branding */
+.side-menu::before {
+    content: none !important;
+}
+
+/* Sidebar navigation links */
+.side-menu a {
+    min-height: 49px;
+    width: calc(100% - 24px);
+    margin: 4px 12px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(255,255,255,.82);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.side-menu a .menu-icon {
+    width: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.side-menu a:hover {
+    background: rgba(255,255,255,.09);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.side-menu a.active-menu {
+    background: #1f7045;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #8ee0ad;
+}
+
+.side-menu a::after {
+    content: none !important;
+}
+
+
+
+/* Sidebar branding */
+
+.side-menu .side-menu-brand {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    margin-bottom: 8px;
+    display: block;
+    flex-shrink: 0;
+    background: #123b28;
+}
+
+.side-menu .brand-heading {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.side-menu .brand-subtitle {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,.65);
+}
+
+/* CREATOR CREDIT ABOVE LOGOUT */
+.side-menu .creator-credit {
+    width: calc(100% - 24px);
+    margin: auto 12px 12px;
+    padding: 14px 8px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+}
+
+.side-menu .creator-credit-label {
+    color: #B8E3CB;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.side-menu .creator-credit-name {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.side-menu .creator-credit-designation {
+    color: #B8E3CB;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* Logout at the bottom */
+.side-menu button.logout-menu {
+    width: calc(100% - 24px);
+    min-height: 49px;
+    margin: auto 12px 0;
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid rgba(255,150,150,0.2);
+    border-radius: 8px;
+    background: rgba(198,40,40,0.12);
+
+    color: #ffdada;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.side-menu button.logout-menu:hover {
+    background: rgba(198,40,40,0.25);
+}
+
+.side-menu .logout-icon {
+    width: 24px;
+    min-width: 24px;
+    display: inline-flex;
+    justify-content: center;
+    color: #ffdada;
+    font-size: 20px;
+}
+
+/* Dark overlay */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+</style>
+
+
+</head>
+
+<body>
+    
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="dashboard-header">
+    <div class="header-brand">GREENPACK</div>
+
+    <div class="menu-container">
+        <button type="button"
+                class="menu-button"
+                onclick="toggleMenu(event)"
+                aria-label="Open navigation menu">
+            ☰
+        </button>
+    </div>
+</header>
+
+<!-- =========================
+     COMMON HRMS SIDEBAR
+========================= -->
+
+<nav class="side-menu" id="sideMenu">
+
+    
+<div class="side-menu-brand">
+    <div class="brand-heading">GREENPACK HRMS</div>
+    <div class="brand-subtitle">HUMAN RESOURCE MANAGEMENT</div>
+</div>
+
+
+    <a href="dashboard-home.html" class="active-menu">
+        <span class="menu-icon">🏠</span>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="dashboard.html">
+        <span class="menu-icon">📊</span>
+        <span>Attendance</span>
+    </a>
+
+    <a href="leave.html">
+        <span class="menu-icon">📝</span>
+        <span>Apply Leave</span>
+    </a>
+
+    <a href="leave.html#leaveHistory">
+        <span class="menu-icon">📋</span>
+        <span>Leave History</span>
+    </a>
+
+    <a href="hr-leave.html"
+       id="hrLeaveApprovalMenu"
+       style="display:none;">
+        <span class="menu-icon">✅</span>
+        <span>Leave Approval</span>
+    </a>
+
+    <a href="payslip.html">
+        <span class="menu-icon">💰</span>
+        <span>Pay Slip</span>
+    </a>
+
+    <a href="#" onclick="return false;">
+        <span class="menu-icon">👤</span>
+        <span>My Profile</span>
+    </a>
+<div class="creator-credit">
+    <div class="creator-credit-label">Created With Care By</div>
+    <div class="creator-credit-name">Krunal Yelgire</div>
+    <div class="creator-credit-designation">Officer-HR</div>
+</div>
+    
+<button type="button"
+        class="logout-menu"
+        id="logoutMenu"
+        onclick="localStorage.clear(); sessionStorage.clear(); window.location.href='index.html';">
+
+        <span class="menu-icon logout-icon">↳</span>
+        <span>Logout</span>
+    </button>
+
+</nav>
+
+<!-- =========================
+     SIDEBAR OVERLAY
+========================= -->
+
+<div class="menu-overlay"
+     id="menuOverlay"
+     onclick="closeMenu()"></div>
+
+<!-- =========================
+     MAIN DASHBOARD CONTENT
+========================= -->
+
+<main class="dashboard-container">
+
+
+    <!-- =========================
+         1. HR NOTICES
+    ========================== -->
+
+    <!-- =========================
+     1. HR NOTICES
+========================== -->
+
+<section class="dashboard-card notice-card">
+
+    <div class="card-header">
+
+        <div class="card-title-wrap">
+
+            <div class="card-icon">
+                📢
+            </div>
+
+            <div>
+                <div class="card-title">
+                    HR Notices
+                </div>
+
+                <div class="card-month">
+                    Important Updates & Announcements
+                </div>
+            </div>
+
+        </div>
+
+        <a href="#" class="view-all">
+            View All →
+        </a>
+
+    </div>
+
+    <div class="notice-list">
+    </div>
+
+</section>
+
+    <!-- =========================
+         2 + 3
+         BIRTHDAYS / NEW JOINERS
+    ========================== -->
+
+    <div class="dashboard-grid">
+
+
+        <!-- BIRTHDAYS -->
+
+        <!-- BIRTHDAYS -->
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div class="card-title-wrap">
+
+            <div class="card-icon">
+                🎂
+            </div>
+
+            <div>
+                <div class="card-title">
+                    Current Month Birthdays
+                </div>
+
+                <div class="card-month">
+                    <span class="currentMonthYear"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="employee-list">
+    </div>
+
+</section>
+
+
+<!-- NEW JOINERS -->
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div class="card-title-wrap">
+
+            <div class="card-icon">
+                🆕
+            </div>
+
+            <div>
+                <div class="card-title">
+                    Current Month New Joiners
+                </div>
+
+                <div class="card-month">
+    <span class="currentMonthYear"></span>
+</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="employee-list">
+    </div>
+
+</section>
+
+</div>
+
+    <!-- =========================
+         4 + 5
+         ANNIVERSARIES / HOLIDAYS
+    ========================== -->
+
+    <div class="dashboard-grid">
+
+<!-- WORK ANNIVERSARIES -->
+
+<section class="dashboard-card" id="anniversaryCard">
+
+    <div class="card-header">
+
+        <div class="card-title-wrap">
+
+            <div class="card-icon">
+                🏆
+            </div>
+
+            <div>
+                <div class="card-title">
+                    Current Month Work Anniversaries
+                </div>
+
+                <div class="card-month">
+    <span class="currentMonthYear"></span>
+</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="employee-list">
+    </div>
+
+</section>
+
+        <!-- PAID HOLIDAYS -->
+
+<section class="dashboard-card">
+
+    <div class="card-header">
+
+        <div class="card-title-wrap">
+
+            <div class="card-icon">
+                🎉
+            </div>
+
+            <div>
+                <div class="card-title">
+                    Paid Holidays
+                </div>
+
+                <div class="card-month">
+                    <span class="currentMonthYear"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="holiday-list" id="holidayList">
+    </div>
+
+</section>
+
+</div>
+
+</main>
+
+<script src="dashboard-home.js"></script>
+
+<script>
+
+function loadDashboardHomeData() {
+
+    if (dashboardRequestRunning) return;
+
+    dashboardRequestRunning = true;
+
+    fetch(
+        DASHBOARD_HOME_API +
+        "?action=getDashboardHomeData"
+    )
+    .then(response => response.json())
+    .then(data => {
+    console.log("DASHBOARD API RESPONSE:", data);
+        if (data.status !== "success") {
+            console.error("Dashboard data error:", data.message);
+            return;
+        }
+
+        const currentData = JSON.stringify({
+            birthdays: data.birthdays || [],
+            newJoiners: data.newJoiners || [],
+            notices: data.notices || [],
+            anniversaries: data.anniversaries || []
+        });
+
+        if (currentData === lastDashboardData) {
+            console.log("No dashboard data changes");
+            return;
+        }
+
+        renderBirthdays(data.birthdays || []);
+        renderNewJoiners(data.newJoiners || []);
+        renderNotices(data.notices || []);
+        renderAnniversaries(data.anniversaries || []);
+
+        lastDashboardData = currentData;
+
+        console.log("Dashboard data changed - screen updated");
+
+    })
+    .catch(error => {
+        console.error("Dashboard Home API Error:", error);
+    })
+    .finally(() => {
+        dashboardRequestRunning = false;
+    });
+
+}
+/* =========================
+   BIRTHDAYS
+========================= */
+
+function getFirstAndLastName(fullName) {
+    if (!fullName) return "";
+
+    var parts = fullName.trim().split(/\s+/);
+
+    if (parts.length >= 3) {
+        return parts[0] + " " + parts[parts.length - 1];
+    }
+
+    return fullName.trim();
+}   
+    function formatBirthday(value) {
+
+    if (!value) return "";
+
+    var date = new Date(value);
+
+    if (isNaN(date.getTime())) {
+        return value;
+    }
+
+    var day = String(date.getDate()).padStart(2, "0");
+
+    var months = [
+        "Jan","Feb","Mar","Apr","May","Jun",
+        "Jul","Aug","Sep","Oct","Nov","Dec"
+    ];
+
+    return day + " " + months[date.getMonth()];
+}
+function renderBirthdays(data) {
+
+    console.log("BIRTHDAY DATA:", data);
+    var section =
+        document.querySelectorAll(".dashboard-grid")[0]
+        .querySelectorAll(".dashboard-card")[0];
+
+    var list =
+        section.querySelector(".employee-list");
+
+    list.innerHTML = "";
+
+    data.forEach(function(emp) {
+
+        var initials =
+            emp.empName
+            .split(" ")
+            .map(function(name) {
+                return name.charAt(0);
+            })
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        list.innerHTML += `
+
+            <div class="employee-row">
+
+                <div class="avatar">
+                    ${initials}
+                </div>
+
+                <div class="employee-info">
+
+                    <div class="employee-name">
+                        ${getFirstAndLastName(emp.empName)}
+                    </div>
+
+                    <div class="employee-detail">
+                        ${emp.empId} | ${emp.designation} | ${emp.department}
+                    </div>
+
+                </div>
+
+                <div class="date-badge">
+    ${emp.dob}
+</div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   NEW JOINERS
+========================= */
+
+function renderNewJoiners(data) {
+
+    var section =
+        document.querySelectorAll(".dashboard-grid")[0]
+        .querySelectorAll(".dashboard-card")[1];
+
+    var list =
+        section.querySelector(".employee-list");
+
+    list.innerHTML = "";
+
+    data.forEach(function(emp) {
+
+        var initials =
+            emp.empName
+            .split(" ")
+            .map(function(name) {
+                return name.charAt(0);
+            })
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        list.innerHTML += `
+
+            <div class="employee-row">
+
+                <div class="avatar">
+                    ${initials}
+                </div>
+
+                <div class="employee-info">
+
+                    <div class="employee-name">
+                        ${getFirstAndLastName(emp.empName)}
+                    </div>
+
+                    <div class="employee-detail">
+                        ${emp.empId} | ${emp.designation} | ${emp.department}
+                    </div>
+
+                </div>
+
+                <div class="date-badge">
+                    ${emp.doj}
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   WORK ANNIVERSARIES
+========================= */
+
+function renderAnniversaries(data) {
+
+    var section = document.getElementById("anniversaryCard");
+
+    var list =
+        section.querySelector(".employee-list");
+
+    list.innerHTML = "";
+
+    data.forEach(function(emp) {
+
+        var initials =
+            emp.empName
+            .split(" ")
+            .map(function(name) {
+                return name.charAt(0);
+            })
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        list.innerHTML += `
+
+            <div class="employee-row">
+
+                <div class="avatar">
+                    ${initials}
+                </div>
+
+                <div class="employee-info">
+
+                    <div class="employee-name">
+                        ${getFirstAndLastName(emp.empName)}
+                    </div>
+
+                    <div class="employee-detail">
+                        ${emp.empId} | ${emp.designation} | ${emp.department}
+                    </div>
+
+                </div>
+
+                <div class="anniversary-years">
+
+                    <span class="anniversary-number">
+                        ${emp.years}
+                    </span>
+
+                    <span class="anniversary-label">
+                        YEARS
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* =========================
+   LOAD DATA
+========================= */
+
+function renderNotices(data) {
+
+    var section = document.querySelector(".notice-card");
+    var list = section.querySelector(".notice-list");
+
+    list.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        list.innerHTML = `
+            <div class="notice-item">
+                <div class="notice-pin">📢</div>
+
+                <div class="notice-content">
+                    <div class="notice-title">
+                        No Active Notices
+                    </div>
+
+                    <div class="notice-text">
+                        There are currently no active HR notices.
+                    </div>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    data.forEach(function(notice) {
+
+        list.innerHTML += `
+            <div class="notice-item">
+
+                <div class="notice-pin">
+                    📌
+                </div>
+
+                <div class="notice-content">
+
+                    <div class="notice-title">
+                        ${notice.noticeTitle}
+                    </div>
+
+                    <div class="notice-text">
+                        ${notice.noticeText}
+                    </div>
+
+                </div>
+
+                <div class="notice-date">
+                    ${notice.noticeDate}
+                </div>
+
+            </div>
+        `;
+
+    });
+
+}
+    function toggleMenu(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+
+    var sideMenu = document.getElementById("sideMenu");
+    var overlay = document.getElementById("menuOverlay");
+
+    if (!sideMenu || !overlay) {
+        console.error("Sidebar or overlay element is missing.");
+        return;
+    }
+
+    var isOpen = !sideMenu.classList.contains("active");
+
+    sideMenu.classList.toggle("active", isOpen);
+    overlay.classList.toggle("active", isOpen);
+}
+
+function closeMenu() {
+    var sideMenu = document.getElementById("sideMenu");
+    var overlay = document.getElementById("menuOverlay");
+
+    if (sideMenu) {
+        sideMenu.classList.remove("active");
+    }
+
+    if (overlay) {
+        overlay.classList.remove("active");
+    }
+}
+ /* =========================
+   PAID HOLIDAYS 2026
+========================= */
+
+var paidHolidays2026 = [
+    { day: 26, month: 0, name: "Republic Day" },
+    { day: 3,  month: 2, name: "Holi - Dhulivandan" },
+    { day: 1,  month: 4, name: "Maharashtra Day" },
+    { day: 15, month: 7, name: "Independence Day" },
+    { day: 2,  month: 9, name: "Mahatma Gandhi Jayanti" },
+    { day: 20, month: 9, name: "Dussera" },
+    { day: 9,  month: 10, name: "Diwali" },
+    { day: 10, month: 10, name: "Diwali - Padwa" },
+    { day: 11, month: 10, name: "Diwali - Bhaubeej" }
+];
+
+function renderCurrentMonthHolidays() {
+
+    var holidayList = document.getElementById("holidayList");
+
+    if (!holidayList) return;
+
+    var today = new Date();
+    var currentMonth = today.getMonth();
+    var currentYear = today.getFullYear();
+
+    holidayList.innerHTML = "";
+
+    if (currentYear !== 2026) {
+        return;
+    }
+
+    var monthNames = [
+        "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+        "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"
+    ];
+
+    var holidays = paidHolidays2026;
+
+    holidays.forEach(function(holiday) {
+
+        holidayList.innerHTML += `
+            <div class="holiday-item">
+
+                <div class="holiday-date">
+                    <span class="holiday-day">${holiday.day}</span>
+                    <span class="holiday-month">${monthNames[holiday.month]}</span>
+                </div>
+
+                <div class="holiday-info">
+                    <div class="holiday-name">${holiday.name}</div>
+                    <div class="holiday-type">Paid Holiday</div>
+                </div>
+
+                <div class="paid-badge">
+                    PAID
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+renderCurrentMonthHolidays();
+
+
+/* =========================
+   SUPERUSER LEAVE APPROVAL MENU
+========================= */
+
+var role = localStorage.getItem("role");
+var menu = document.getElementById("hrLeaveApprovalMenu");
+
+if (menu && role === "Superuser") {
+    menu.style.display = "flex";
+}
+
+
+
+
+
+document.addEventListener("click", function (event) {
+    var logoutButton = event.target.closest("#logoutMenu");
+
+    if (!logoutButton) return;
+
+    event.preventDefault();
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = "index.html";
+});
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
