@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>HR Leave Approval</title>
+<link rel="stylesheet" href="dashboard.css">
+<style>
+.menu-btn {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 15px;
+    color: white;
+}
+
+/* =========================
+   MODERN SIDEBAR DESIGN
+========================= */
+
+#sideMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    background: #123b28;
+    color: white;
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 8px 0 30px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#sideMenu.active {
+    transform: translateX(0);
+}
+
+/* SIDEBAR HEADER */
+
+.side-menu-title {
+    padding: 28px 24px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.side-menu-title .brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.side-menu-title span {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: rgba(255,255,255,0.65);
+}
+
+/* MENU */
+
+#sideMenu a {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 24px);
+    margin: 4px 12px;
+    padding: 13px 15px;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: rgba(255,255,255,0.82);
+    background: transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+#sideMenu a:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+    transform: translateX(3px);
+}
+
+/* CURRENT PAGE */
+
+#sideMenu a[href="hr-leave.html"] {
+    background: #1f7045;
+    color: white;
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 #8ee0ad;
+}
+
+/* OVERLAY */
+
+#menuOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 9998;
+    display: none;
+    backdrop-filter: blur(2px);
+}
+
+#menuOverlay.active {
+    display: block;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    #sideMenu {
+        width: 285px;
+    }
+}
+
+/* =========================
+   LEAVE APPROVAL PAGE
+========================= */
+
+body {
+    background: #f4f7f5;
+}
+
+/* HEADER */
+
+.leave-header {
+    background: linear-gradient(135deg, #0f4d2d, #1b6b3a);
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.leave-header-left h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.leave-header-left p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    opacity: .85;
+}
+
+.logout-btn {
+    background: rgba(255,255,255,.14);
+    color: white;
+    border: 1px solid rgba(255,255,255,.3);
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: rgba(255,255,255,.25);
+}
+
+/* MAIN */
+
+.leave-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px 25px 50px;
+}
+
+/* PAGE TITLE */
+
+.leave-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.leave-title-row h2 {
+    margin: 0;
+    color: #183c27;
+    font-size: 24px;
+}
+
+.pending-count {
+    background: #e8f5ec;
+    color: #18703b;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* REQUEST CARD */
+
+.leave-request-card {
+    background: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 17px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(20,55,35,.07);
+    transition: .2s ease;
+}
+
+.leave-request-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 26px rgba(20,55,35,.11);
+}
+
+/* TOP */
+
+.request-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.employee-section {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.employee-avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#d9efe0,#bfe0ca);
+    color: #15572e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.employee-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #263a2e;
+}
+
+.employee-details {
+    margin-top: 4px;
+    color: #7a867f;
+    font-size: 13px;
+}
+
+/* LEAVE TYPE */
+
+.leave-type-badge {
+    padding: 7px 13px;
+    border-radius: 9px;
+    background: #eef7f1;
+    color: #1c6739;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* DETAILS */
+
+.request-details {
+    display: grid;
+    grid-template-columns: 1.5fr .7fr 1.5fr;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 17px;
+    background: #f8fbf9;
+    border-radius: 12px;
+}
+
+.detail-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    color: #89958e;
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #294233;
+}
+
+/* REASON */
+
+.reason-box {
+    margin-top: 15px;
+    padding: 13px 15px;
+    border-left: 4px solid #1b6b3a;
+    background: #f8fbf9;
+    border-radius: 7px;
+}
+
+.reason-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #89958e;
+    margin-bottom: 4px;
+}
+
+.reason-text {
+    font-size: 14px;
+    color: #394a40;
+}
+
+/* BOTTOM */
+
+.request-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px solid #edf1ee;
+}
+
+.request-date {
+    font-size: 12px;
+    color: #89958e;
+}
+
+/* ACTIONS */
+
+.action-buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.approve-btn,
+.reject-btn {
+    border: none;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.approve-btn {
+    background: #e5f5e9;
+    color: #19733c;
+}
+
+.approve-btn:hover {
+    background: #d1edda;
+}
+
+.reject-btn {
+    background: #fdeaea;
+    color: #c62828;
+}
+
+.reject-btn:hover {
+    background: #fbd6d6;
+}
+
+/* EMPTY */
+
+.no-leaves {
+    background: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 17px;
+    padding: 55px 20px;
+    text-align: center;
+    color: #89958e;
+    box-shadow: 0 5px 20px rgba(20,55,35,.05);
+}
+
+.no-leaves-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.no-leaves-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #526158;
+}
+
+.no-leaves-text {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .leave-header {
+        padding: 15px 18px;
+    }
+
+    .leave-header-left h1 {
+        font-size: 20px;
+    }
+
+    .leave-container {
+        padding: 20px 12px 35px;
+    }
+
+    .leave-title-row {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .leave-title-row h2 {
+        font-size: 20px;
+    }
+
+    .request-top {
+        align-items: flex-start;
+    }
+
+    .request-details {
+        grid-template-columns: 1fr;
+    }
+
+    .request-bottom {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .action-buttons {
+        width: 100%;
+    }
+
+    .approve-btn,
+    .reject-btn {
+        flex: 1;
+    }
+
+}
+.leave-request-card {
+    padding: 12px 16px !important;
+    margin-bottom: 12px !important;
+    border-radius: 8px !important;
+}
+
+.request-top {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.request-details {
+    display: flex !important;
+    gap: 25px !important;
+    margin: 8px 0 0 44px !important;
+}
+
+.reason-box {
+    margin: 5px 0 0 44px !important;
+}
+
+.request-bottom {
+    margin-top: 8px !important;
+}
+
+.request-date {
+    display: none !important;
+}
+.leave-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-btn {
+    flex-shrink: 0;
+}    
+</style>
+
+</head>
+
+<body>
+
+<header class="leave-header">
+
+    <div class="leave-header-left">
+
+        <button type="button" class="menu-btn" onclick="toggleMenu(event)">
+            ☰
+        </button>
+
+        <div>
+            <h1>Greenpack HRMS</h1>
+            <p>Human Resource Management • Leave Approval</p>
+        </div>
+
+    </div>
+
+    <button type="button" class="logout-btn" onclick="logout()">
+        Logout
+    </button>
+
+</header>
+<div id="menuOverlay" onclick="closeMenu()"></div>
+
+<div id="sideMenu">
+
+    <div class="side-menu-title">
+    <div class="brand-name">GREENPACK HRMS</div>
+    <span>HUMAN RESOURCE MANAGEMENT</span>
+</div>
+
+    <a href="dashboard-home.html">🏠 Dashboard</a>
+
+    <a href="dashboard.html">🕐 Attendance</a>
+
+    <a href="leave.html">📝 Apply Leave</a>
+
+    <a href="leave.html#leaveHistory">📋 Leave History</a>
+
+    <a href="hr-leave.html">✅ Leave Approval</a>
+
+    <a href="payslip.html">💰 Pay Slip</a>
+
+    <a href="#">👤 My Profile</a>
+
+    </button>
+
+</div>
+<main class="leave-container">
+
+<div class="leave-title-row">
+
+    <h2>Pending Leave Requests</h2>
+
+    <div class="pending-count" id="pendingCount">
+        0 Pending
+    </div>
+
+</div>
+
+
+<div id="leaveTable">
+
+</div>
+
+</main>
+
+<script>
+
+function logout() {
+
+    localStorage.clear();
+
+    window.location.href = "index.html";
+
+}
+function toggleMenu(event) {
+    if (event) event.stopPropagation();
+
+    document.getElementById("sideMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("sideMenu").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+}
+</script>
+
+<script src="hr-leave.js"></script>
+<script src="auth.js"></script>
+</body>
+
+</html>
