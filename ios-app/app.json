@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "GREENPACK HRMS",
+    "slug": "greenpack-hrms-ios",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.greenpackindustries.hrmsapp",
+      "supportsTablet": true
+    },
+    "extra": {
+      "projectPurpose": "Separate native iOS client for Greenpack HRMS"
+    }
+  }
+}
